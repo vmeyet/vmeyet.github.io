@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/date';
+import { projects } from '../lib/projects';
+
+const links = [
+  { label: 'GitHub', url: 'https://github.com/vmeyet' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/vivienmeyet' },
+  { label: 'Stack Overflow', url: 'https://stackoverflow.com/users/1172095/astreal' },
+  { label: 'HackerRank', url: 'https://www.hackerrank.com/profile/vivien_meyet' },
+];
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Vivien Meyet',
+  jobTitle: 'Software Engineer',
+  url: Astro.site?.href,
+  sameAs: [...links.map((link) => link.url), 'https://www.instagram.com/vee_memento'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'France' },
+};
+---
+
+<Base
+  title="Vivien Meyet, Software Engineer"
+  description="Vivien Meyet, software engineer in Paris. The terminal tools, libraries and apps I build."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
+  <main>
+    <header class="intro">
+      <h1>Vivien Meyet</h1>
+      <p>Software Engineer in Paris.</p>
+      <ul class="links">
+        {links.map((link) => (
+          <li>
+            <a href={link.url}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    <section>
+      <h2>Projects</h2>
+      <ul class="projects">
+        {projects.map(({ entry, stats }) => {
+          const [release] = stats.releases;
+          return (
+            <li style={`--accent: ${entry.data.accent}`}>
+              <a href={`/projects/${entry.id}/`}>
+                <span class="name">{entry.data.name}</span>
+                <span class="tagline">{entry.data.tagline}</span>
+                <span class="meta">
+                  {release && <span>{release.tag}</span>}
+                  {stats.pushedAt && (
+                    <time datetime={stats.pushedAt.toISOString()}>{formatDate(stats.pushedAt)}</time>
+                  )}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import { type Project, projects } from '../../lib/projects';
+
+export const getStaticPaths = (() =>
+  projects.map((project) => ({
+    params: { slug: project.entry.id },
+    props: project,
+  }))) satisfies GetStaticPaths;
+
+type Props = Project;
+
+const project = Astro.props;
+const { Content } = await render(project.entry);
+---
+
+<ProjectLayout project={project}>
+  <Content />
+</ProjectLayout>

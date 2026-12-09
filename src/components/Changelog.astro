@@ -1,0 +1,29 @@
+---
+import { formatDate } from '../lib/date';
+import type { Release } from '../lib/github';
+import { renderMarkdown } from '../lib/markdown';
+
+type Props = {
+  releases: readonly Release[];
+};
+
+const { releases } = Astro.props;
+const rendered = await Promise.all(
+  releases.map(async (release) => ({ ...release, html: await renderMarkdown(release.notes) })),
+);
+---
+
+{rendered.length > 0 && (
+  <section>
+    <h2>Changes</h2>
+    {rendered.map((release, index) => (
+      <details open={index === 0}>
+        <summary>
+          <a href={release.url}>{release.tag}</a>
+          <time datetime={release.date.toISOString()}>{formatDate(release.date)}</time>
+        </summary>
+        {release.html ? <div class="notes" set:html={release.html} /> : <p>No release notes.</p>}
+      </details>
+    ))}
+  </section>
+)}
