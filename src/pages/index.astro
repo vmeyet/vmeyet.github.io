@@ -1,7 +1,9 @@
 ---
+import ProjectTile from '../components/ProjectTile.astro';
 import Base from '../layouts/Base.astro';
-import { formatDate } from '../lib/date';
 import { projects } from '../lib/projects';
+
+const TILES_ABOVE_FOLD = 2;
 
 const links = [
   { label: 'GitHub', url: 'https://github.com/vmeyet' },
@@ -29,7 +31,7 @@ const person = {
   <main>
     <header class="intro">
       <h1>Vivien Meyet</h1>
-      <p>Software Engineer in Paris.</p>
+      <p>Software engineer in Paris. I build terminal tools, libraries and small apps.</p>
       <ul class="links">
         {links.map((link) => (
           <li>
@@ -39,27 +41,57 @@ const person = {
       </ul>
     </header>
 
-    <section>
+    <section class="section">
       <h2>Projects</h2>
       <ul class="projects">
-        {projects.map(({ entry, stats }) => {
-          const [release] = stats.releases;
-          return (
-            <li style={`--accent: ${entry.data.accent}`}>
-              <a href={`/projects/${entry.id}/`}>
-                <span class="name">{entry.data.name}</span>
-                <span class="tagline">{entry.data.tagline}</span>
-                <span class="meta">
-                  {release && <span>{release.tag}</span>}
-                  {stats.pushedAt && (
-                    <time datetime={stats.pushedAt.toISOString()}>{formatDate(stats.pushedAt)}</time>
-                  )}
-                </span>
-              </a>
-            </li>
-          );
-        })}
+        {projects.map((project, index) => (
+          <ProjectTile project={project} isAboveFold={index < TILES_ABOVE_FOLD} />
+        ))}
       </ul>
     </section>
   </main>
 </Base>
+
+<style>
+  .intro {
+    padding-top: var(--space-8);
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .intro p {
+    max-width: 34ch;
+    margin-top: var(--space-4);
+    color: var(--text-soft);
+    font-size: var(--text-l);
+    line-height: 1.4;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .links a {
+    color: var(--text);
+    font-weight: 500;
+    text-decoration-color: var(--line-strong);
+  }
+
+  .links a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-5);
+  }
+</style>

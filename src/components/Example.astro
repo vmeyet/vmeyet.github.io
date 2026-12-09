@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import { Code } from 'astro:components';
+import type { CollectionEntry } from 'astro:content';
+import { requireImage } from '../lib/assets';
+
+type Props = {
+  slug: string;
+  example: NonNullable<CollectionEntry<'projects'>['data']['example']>;
+};
+
+const { slug, example } = Astro.props;
+const { source, result } = example;
+const image = 'image' in result ? requireImage(slug, result.image) : undefined;
+---
+
+<section class="section">
+  <h2>Example</h2>
+  <div class="example">
+    <figure>
+      <figcaption>{source.label}</figcaption>
+      <Code
+        code={source.code.trimEnd()}
+        lang={source.lang}
+        themes={{ light: 'github-light', dark: 'github-dark' }}
+        defaultColor={false}
+      />
+    </figure>
+    <figure class="result">
+      <figcaption>{result.label}</figcaption>
+      {'image' in result && image && <Image src={image} alt={result.alt} />}
+      {'text' in result && <pre class="terminal">{result.text.trimEnd()}</pre>}
+    </figure>
+  </div>
+</section>
+
+<style>
+  .example {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: calc(var(--radius) + 2px);
+    box-shadow: var(--shadow);
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--sunken);
+  }
+
+  .result {
+    border-left: 1px solid var(--line-strong);
+    background: var(--terminal);
+    color: var(--terminal-text);
+  }
+
+  figcaption {
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--line);
+    color: var(--text-faint);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+  }
+
+  .result figcaption {
+    border-bottom-color: color-mix(in oklab, var(--terminal-text) 12%, transparent);
+    color: color-mix(in oklab, var(--terminal-text) 55%, transparent);
+  }
+
+  .example :global(pre) {
+    flex: 1;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .terminal {
+    color: inherit;
+    font-family: var(--terminal-font);
+    font-size: var(--text-xs);
+    line-height: 1.25;
+  }
+
+  .result :global(img) {
+    width: 100%;
+    margin: auto 0;
+  }
+
+  @media (max-width: 52rem) {
+    .example {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .result {
+      border-top: 1px solid var(--line-strong);
+      border-left: 0;
+    }
+  }
+</style>

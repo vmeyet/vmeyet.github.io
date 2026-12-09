@@ -1,0 +1,156 @@
+---
+import { formatDate } from '../lib/date';
+import { knownFacts } from '../lib/facts';
+import type { Project } from '../lib/projects';
+import InstallCommand from './InstallCommand.astro';
+import Media from './Media.astro';
+import ProjectIcon from './ProjectIcon.astro';
+
+type Props = {
+  project: Project;
+};
+
+const { entry, stats, icon, media } = Astro.props.project;
+const { name, problem, tagline, install } = entry.data;
+const [release] = stats.releases;
+
+const facts = knownFacts([
+  { label: 'Language', value: stats.language },
+  { label: 'Version', value: release?.tag },
+  { label: 'Last push', value: stats.pushedAt && formatDate(stats.pushedAt) },
+]);
+---
+
+<header class:list={['hero', { portrait: media?.isPortrait }]}>
+  <div class="pitch">
+    <div class="title">
+      {icon && <ProjectIcon name={name} icon={icon} />}
+      <h1 class="project-name">{name}</h1>
+    </div>
+    <p class="problem">{problem}</p>
+    <p class="tagline">{tagline}</p>
+    <div class="actions">
+      {install && <InstallCommand command={install} />}
+      <a class="source" href={stats.url}>
+        Source on GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    {facts.length > 0 && (
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+  </div>
+  {media && <Media media={media} />}
+</header>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-7);
+    padding-top: var(--space-7);
+  }
+
+  .portrait {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .title {
+    --icon-size: 3rem;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 1;
+  }
+
+  .problem {
+    max-width: 32ch;
+    margin-top: var(--space-5);
+    font-family: var(--problem-font);
+    font-size: var(--text-xl);
+    font-weight: 450;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .tagline {
+    max-width: 52ch;
+    margin-top: var(--space-3);
+    color: var(--text-soft);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+    margin-top: var(--space-5);
+  }
+
+  .source {
+    color: var(--text-soft);
+    font-size: var(--text-s);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .source:hover {
+    color: var(--accent-text);
+  }
+
+  .source span {
+    display: inline-block;
+    transition: transform var(--fast) var(--ease);
+  }
+
+  .source:hover span {
+    transform: translate(1px, -1px);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-6);
+  }
+
+  dt {
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+  }
+
+  dd {
+    font-family: var(--mono);
+    font-size: var(--text-s);
+  }
+
+  @media (max-width: 48rem) {
+    .hero {
+      gap: var(--space-6);
+      padding-top: var(--space-6);
+    }
+
+    .portrait {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+
+    .portrait .pitch {
+      justify-self: stretch;
+    }
+  }
+</style>

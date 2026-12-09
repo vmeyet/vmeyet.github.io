@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant App
+  participant API
+  participant DB
+  App->>API: POST /orders
+  API->>DB: insert order
+  DB-->>API: id 42
+  API-->>App: 201 Created

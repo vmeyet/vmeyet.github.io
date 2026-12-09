@@ -21,21 +21,69 @@ Set `GITHUB_TOKEN` to raise the GitHub API rate limit, for example `GITHUB_TOKEN
 
 ## Add a project
 
-Add one file, `src/content/projects/<slug>.md`. Its page is `/projects/<slug>/`.
+Add one folder, `src/content/projects/<slug>/`, with an `index.md`. Its page is `/projects/<slug>/`.
 
 ```md
 ---
 name: revu
 repo: vmeyet/revu-tui
-tagline: One line that says what it does.
-accent: '#e8590c'
+tagline: One line that says what it is.
+problem: One line that says the pain it removes.
 install: brew install vmeyet/tap/revu
 features:
-  - One fact per line.
+  - title: Diff
+    text: One short fact.
+    keys: [D]
 order: 1
 ---
 
-Free Markdown, shown on the project page.
+Free Markdown, shown under the features.
 ```
 
-`install` is optional. `order` sets the place on the home page.
+Only `name`, `repo`, `tagline`, `problem`, `features` and `order` are required.
+`order` sets the place on the home page.
+
+| Optional key | Shows                                                                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `install`    | The install command, with a copy button                                                                                            |
+| `language`   | The language, when the one GitHub reports is wrong                                                                                 |
+| `steps`      | A numbered list under `items`, each step with a `title` and a `text`, `code` or `keys`. `title` names the section, Flow by default |
+| `example`    | A `source` (`label`, `lang`, `code`) next to its `result`: a `label` with a `text`, or with an `image` file name and its `alt`     |
+| `mediaAlt`   | What the recording or screenshot shows. Required once there is a poster.png                                                        |
+
+Everything else is a file dropped in the folder, each one optional.
+
+| File                   | Does                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| `poster.png`           | The screenshot on the page, and the thumbnail on the home page                  |
+| `demo.mp4`             | A recording played over the poster, which stays as its first frame              |
+| `icon.svg`, `icon.png` | The icon. Without one, the home page shows the project's initials in its colour |
+| `theme.css`            | The look of the project: colour, display font, corners, texture                 |
+| `demo/`                | The VHS tape that records the demo, and the made-up data it runs on             |
+
+## Theme a project
+
+`theme.css` sets variables on `[data-project='<slug>']`, which is the page and the tile on the home page.
+For more than a variable, style `.project-name`, the name of the project in both places.
+The other colours, in light and dark, derive from `--accent`.
+
+| Variable                                              | Sets                                                                 |
+| ----------------------------------------------------- | -------------------------------------------------------------------- |
+| `--accent`                                            | The colour of the project                                            |
+| `--tint`                                              | How much of that colour the surfaces take                            |
+| `--display`, `--display-weight`, `--display-tracking` | The font of the name: `--sans`, `--mono`, `--serif`                  |
+| `--problem-font`                                      | The font of the problem line                                         |
+| `--radius`                                            | The roundness of corners                                             |
+| `--terminal`, `--terminal-text`                       | The background of the recording's window, and the text of a `result` |
+| `--texture`, `--texture-size`                         | A background image behind the top of the page                        |
+
+## Record a demo
+
+Each `demo/demo.tape` is a [VHS](https://github.com/charmbracelet/vhs) tape, and its header says what it needs.
+Run it from the repository's root:
+
+```sh
+vhs src/content/projects/revu-tui/demo/demo.tape
+```
+
+A tape runs its tool under an empty home, on made-up data only: never record a real account, message or database.

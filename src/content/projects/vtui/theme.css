@@ -1,0 +1,9 @@
+[data-project='vtui'] {
+  --accent: #5c5fd6;
+  --display: var(--mono);
+  --display-tracking: -0.06em;
+  --radius: 8px;
+  --block: color-mix(in oklab, var(--texture-ink) 22%, transparent);
+  --texture: conic-gradient(var(--block) 25%, transparent 0 50%, var(--block) 0 75%, transparent 0);
+  --texture-size: 5rem 5rem;
+}

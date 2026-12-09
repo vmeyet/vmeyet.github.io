@@ -1,5 +1,6 @@
 ---
 import { formatDate } from '../lib/date';
+import { knownFacts } from '../lib/facts';
 import type { RepoStats } from '../lib/github';
 
 type Props = {
@@ -9,25 +10,54 @@ type Props = {
 const { stats } = Astro.props;
 const [release] = stats.releases;
 
-const facts = [
-  { label: 'Version', value: release?.tag },
+const facts = knownFacts([
   { label: 'Released', value: release && formatDate(release.date) },
-  { label: 'Last push', value: stats.pushedAt && formatDate(stats.pushedAt) },
   { label: 'Stars', value: stats.stars?.toString() },
-  { label: 'Language', value: stats.language },
   { label: 'License', value: stats.license },
-].filter((fact): fact is { label: string; value: string } => fact.value !== undefined);
+]);
 ---
 
 {facts.length > 0 && (
-  <table class="facts">
-    <tbody>
-      {facts.map((fact) => (
+  <section class="section">
+    <h2>Stats</h2>
+    <table>
+      <thead>
         <tr>
-          <th scope="row">{fact.label}</th>
-          <td>{fact.value}</td>
+          {facts.map((fact) => (
+            <th scope="col">{fact.label}</th>
+          ))}
         </tr>
-      ))}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <tr>
+          {facts.map((fact) => (
+            <td>{fact.value}</td>
+          ))}
+        </tr>
+      </tbody>
+    </table>
+  </section>
 )}
+
+<style>
+  table {
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 0 var(--space-6) 0 0;
+  }
+
+  th {
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    font-weight: 400;
+  }
+
+  td {
+    font-family: var(--mono);
+    font-size: var(--text-s);
+  }
+</style>

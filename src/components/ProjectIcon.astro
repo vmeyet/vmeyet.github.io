@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import { monogram } from '../lib/monogram';
+
+type Props = {
+  name: string;
+  icon?: ImageMetadata | undefined;
+};
+
+const { name, icon } = Astro.props;
+const DISPLAYED_SIZE = 96;
+---
+
+{icon ? (
+  <Image class="icon" src={icon} alt="" width={DISPLAYED_SIZE} height={DISPLAYED_SIZE} />
+) : (
+  <span class="icon monogram" aria-hidden="true">
+    {monogram(name)}
+  </span>
+)}
+
+<style>
+  .icon {
+    flex: none;
+    width: var(--icon-size, 2.25rem);
+    height: var(--icon-size, 2.25rem);
+    border-radius: 24%;
+  }
+
+  .monogram {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-family: var(--mono);
+    font-size: calc(var(--icon-size, 2.25rem) * 0.4);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+</style>

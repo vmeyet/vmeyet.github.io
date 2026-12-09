@@ -1,10 +1,11 @@
 import { z } from 'astro/zod';
+import { summarizeNotes } from './releaseNotes.ts';
 
 export type Release = {
   tag: string;
   date: Date;
   url: string;
-  notes: string;
+  summary?: string;
 };
 
 export type RepoStats = {
@@ -16,7 +17,7 @@ export type RepoStats = {
   releases: readonly Release[];
 };
 
-const RECENT_RELEASES = 3;
+const RECENT_RELEASES = 5;
 
 const repoSchema = z.object({
   pushed_at: z.coerce.date(),
@@ -70,11 +71,12 @@ async function fetchReleases(getJson: GetJson, repo: string): Promise<readonly R
 }
 
 function toRelease(release: z.infer<typeof releaseSchema>): Release {
+  const summary = summarizeNotes(release.body ?? '');
   return {
     tag: release.tag_name,
     date: release.published_at,
     url: release.html_url,
-    notes: release.body ?? '',
+    ...(summary && { summary }),
   };
 }
 
@@ -87,7 +89,6 @@ async function fetchLatestTag(getJson: GetJson, repo: string): Promise<Release |
     tag: tag.name,
     date: commit.commit.committer.date,
     url: `https://github.com/${repo}/tree/${tag.name}`,
-    notes: '',
   };
 }
 
