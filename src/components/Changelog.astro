@@ -1,29 +1,97 @@
 ---
 import { formatDate } from '../lib/date';
 import type { Release } from '../lib/github';
-import { renderMarkdown } from '../lib/markdown';
 
 type Props = {
   releases: readonly Release[];
 };
 
 const { releases } = Astro.props;
-const rendered = await Promise.all(
-  releases.map(async (release) => ({ ...release, html: await renderMarkdown(release.notes) })),
-);
 ---
 
-{rendered.length > 0 && (
-  <section>
+{releases.length > 0 && (
+  <section class="section">
     <h2>Changes</h2>
-    {rendered.map((release, index) => (
-      <details open={index === 0}>
-        <summary>
-          <a href={release.url}>{release.tag}</a>
-          <time datetime={release.date.toISOString()}>{formatDate(release.date)}</time>
-        </summary>
-        {release.html ? <div class="notes" set:html={release.html} /> : <p>No release notes.</p>}
-      </details>
-    ))}
+    <ol>
+      {releases.map((release) => (
+        <li>
+          <a href={release.url}>
+            <span class="tag">{release.tag}</span>
+            <time datetime={release.date.toISOString()}>{formatDate(release.date)}</time>
+            <span class="summary">{release.summary}</span>
+            <span class="arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </section>
 )}
+
+<style>
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 5rem 6.5rem minmax(0, 1fr) auto;
+    gap: var(--space-4);
+    align-items: baseline;
+    margin: 0 calc(-1 * var(--space-3));
+    padding: var(--space-3);
+    border-radius: calc(var(--radius) - 2px);
+    color: var(--text-soft);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: background-color var(--fast) var(--ease);
+  }
+
+  a:hover {
+    background: var(--sunken);
+  }
+
+  .tag {
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: var(--text-s);
+    font-weight: 500;
+  }
+
+  time {
+    color: var(--text-faint);
+    font-size: var(--text-s);
+  }
+
+  .summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .arrow {
+    color: var(--text-faint);
+    transition:
+      color var(--fast) var(--ease),
+      transform var(--fast) var(--ease);
+  }
+
+  a:hover .arrow {
+    color: var(--accent-text);
+    transform: translate(1px, -1px);
+  }
+
+  @media (max-width: 40rem) {
+    a {
+      grid-template-columns: auto 1fr auto;
+      gap: var(--space-1) var(--space-3);
+    }
+
+    .summary {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      white-space: normal;
+    }
+  }
+</style>

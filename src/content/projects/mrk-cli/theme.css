@@ -1,0 +1,10 @@
+[data-project='mrk-cli'] {
+  --accent: #96652c;
+  --tint: 0.008;
+  --display: var(--serif);
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --problem-font: var(--serif);
+  --radius: 3px;
+  --terminal: #1b1815;
+}

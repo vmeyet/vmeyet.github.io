@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Props = {
+  steps: NonNullable<CollectionEntry<'projects'>['data']['steps']>;
+};
+
+const { title, items } = Astro.props.steps;
+---
+
+<section class="section">
+  <h2>{title}</h2>
+  <ol class="steps">
+    {items.map((step) => (
+      <li>
+        <div>
+          <h3>{step.title}</h3>
+          {step.text && <p>{step.text}</p>}
+        </div>
+        {step.code && <pre><code>{step.code.trimEnd()}</code></pre>}
+        {step.keys && (
+          <p class="keys">
+            {step.keys.map((key) => (
+              <kbd>{key}</kbd>
+            ))}
+          </p>
+        )}
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .steps {
+    counter-reset: step;
+  }
+
+  li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--space-2) var(--space-5);
+    align-items: start;
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  li::before {
+    content: counter(step, decimal-leading-zero);
+    padding-top: 0.2rem;
+    color: var(--accent-text);
+    font-family: var(--mono);
+    font-size: var(--text-s);
+    font-weight: 500;
+  }
+
+  h3 {
+    font-size: var(--text-m);
+    font-weight: 550;
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+  }
+
+  p {
+    color: var(--text-soft);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  pre {
+    padding: var(--space-3) var(--space-4);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-top: 0.2rem;
+  }
+
+  @media (max-width: 44rem) {
+    li {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    pre,
+    .keys {
+      grid-column: 2;
+    }
+  }
+</style>

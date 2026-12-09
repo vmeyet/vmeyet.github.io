@@ -1,0 +1,26 @@
+[data-project='netpulse'] {
+  --accent: #36f7d3;
+  --display-weight: 650;
+  --display-tracking: -0.045em;
+  --radius: 14px;
+  --texture: radial-gradient(40rem 24rem at 88% -6rem, var(--accent-soft), transparent 70%);
+  --texture-size: 100% 100%;
+}
+
+[data-project='netpulse'] .project-name::after {
+  content: '';
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.25em;
+  border-radius: 50%;
+  background: light-dark(oklch(0.68 0.19 150), oklch(0.8 0.19 150));
+  vertical-align: 0.5em;
+  animation: netpulse-status 2.4s ease-in-out infinite;
+}
+
+@keyframes netpulse-status {
+  50% {
+    opacity: 0.4;
+  }
+}

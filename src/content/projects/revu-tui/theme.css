@@ -1,0 +1,19 @@
+[data-project='revu-tui'] {
+  --accent: #e8590c;
+  --display: var(--mono);
+  --display-tracking: -0.06em;
+  --radius: 6px;
+  --terminal: #16130f;
+  --added: light-dark(oklch(0.62 0.15 150 / 0.1), oklch(0.75 0.13 150 / 0.07));
+  --removed: light-dark(oklch(0.6 0.19 25 / 0.09), oklch(0.72 0.15 25 / 0.07));
+  --texture: linear-gradient(
+    to bottom,
+    transparent 0 1.75rem,
+    var(--added) 1.75rem 5.25rem,
+    transparent 5.25rem 8.75rem,
+    var(--removed) 8.75rem 10.5rem,
+    var(--added) 10.5rem 12.25rem,
+    transparent 12.25rem 14rem
+  );
+  --texture-size: 100% 14rem;
+}

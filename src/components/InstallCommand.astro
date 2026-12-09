@@ -1,0 +1,120 @@
+---
+type Props = {
+  command: string;
+};
+
+const { command } = Astro.props;
+---
+
+<div class="install">
+  <span class="prompt" aria-hidden="true">
+    $
+  </span>
+  <code>{command}</code>
+  <button type="button" data-copy={command} aria-label="Copy the install command">
+    <svg class="copy" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect>
+      <path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path>
+    </svg>
+    <svg class="copied" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="m3.5 8.5 3 3 6-7"></path>
+    </svg>
+    <span class="visually-hidden" role="status"></span>
+  </button>
+</div>
+
+<script>
+  const COPIED_FOR_MS = 1600;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      const status = button.querySelector('[role="status"]');
+      button.dataset.copied = '';
+      if (status) status.textContent = 'Copied';
+      setTimeout(() => {
+        delete button.dataset.copied;
+        if (status) status.textContent = '';
+      }, COPIED_FOR_MS);
+    });
+  }
+</script>
+
+<style>
+  .install {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 100%;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--raised);
+    box-shadow: var(--shadow);
+    font-family: var(--mono);
+    font-size: var(--text-s);
+  }
+
+  .prompt {
+    color: var(--accent-text);
+    user-select: none;
+  }
+
+  .install code {
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow-x: auto;
+    font-size: inherit;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius) - 4px);
+    background: transparent;
+    color: var(--text-faint);
+    cursor: pointer;
+    transition:
+      background-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+
+  button:hover {
+    background: var(--sunken);
+    color: var(--text);
+  }
+
+  svg {
+    grid-area: 1 / 1;
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+      opacity var(--fast) var(--ease),
+      transform var(--fast) var(--ease);
+  }
+
+  .copied,
+  button[data-copied] .copy {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  button[data-copied] .copied {
+    opacity: 1;
+    transform: none;
+    color: var(--accent-text);
+  }
+</style>

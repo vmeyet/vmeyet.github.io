@@ -1,0 +1,11 @@
+[data-project='vt-canvas'] {
+  --accent: #0c8599;
+  --display: var(--mono);
+  --display-tracking: -0.06em;
+  --radius: 2px;
+  --terminal: #101718;
+  --texture:
+    linear-gradient(var(--texture-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--texture-ink) 1px, transparent 1px);
+  --texture-size: 0.75rem 1.5rem;
+}

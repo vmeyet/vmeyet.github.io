@@ -14,7 +14,7 @@ function release(tag: string, draft = false) {
     tag_name: tag,
     published_at: '2026-12-04T13:36:10Z',
     html_url: `https://github.com/vmeyet/revu-tui/releases/tag/${tag}`,
-    body: `Notes for ${tag}`,
+    body: `## Release Notes\n\n- Notes for ${tag}.`,
     draft,
   };
 }
@@ -37,7 +37,7 @@ describe('fetchRepoStats', () => {
     mock.restoreAll();
   });
 
-  it('maps the repo details and the three latest published releases', async () => {
+  it('maps the repo details and the five latest published releases', async () => {
     serve({
       '/repos/vmeyet/revu-tui': repoResponse,
       '/repos/vmeyet/revu-tui/releases?per_page=10': [
@@ -46,6 +46,8 @@ describe('fetchRepoStats', () => {
         release('v0.3.0'),
         release('v0.2.0'),
         release('v0.1.0'),
+        release('v0.0.2'),
+        release('v0.0.1'),
       ],
     });
 
@@ -58,9 +60,9 @@ describe('fetchRepoStats', () => {
     assert.equal(stats.license, 'MIT');
     assert.deepEqual(
       stats.releases.map((item) => item.tag),
-      ['v0.4.0', 'v0.3.0', 'v0.2.0'],
+      ['v0.4.0', 'v0.3.0', 'v0.2.0', 'v0.1.0', 'v0.0.2'],
     );
-    assert.equal(stats.releases[0]?.notes, 'Notes for v0.4.0');
+    assert.equal(stats.releases[0]?.summary, 'Notes for v0.4.0');
   });
 
   it('falls back to the latest tag dated by its commit when there is no release', async () => {
@@ -78,7 +80,6 @@ describe('fetchRepoStats', () => {
         tag: 'v0.9.0',
         date: new Date('2026-11-18T12:17:43Z'),
         url: 'https://github.com/vmeyet/vtui/tree/v0.9.0',
-        notes: '',
       },
     ]);
   });

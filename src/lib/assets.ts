@@ -1,0 +1,24 @@
+const images = import.meta.glob<ImageMetadata>('../content/projects/*/*.{png,svg}', {
+  eager: true,
+  import: 'default',
+});
+
+const recordings = import.meta.glob<string>('../content/projects/*/demo.mp4', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+export function findImage(slug: string, file: string): ImageMetadata | undefined {
+  return images[`../content/projects/${slug}/${file}`];
+}
+
+export function requireImage(slug: string, file: string): ImageMetadata {
+  const image = findImage(slug, file);
+  if (!image) throw new Error(`${slug}: ${file} is missing from the project folder`);
+  return image;
+}
+
+export function findRecording(slug: string): string | undefined {
+  return recordings[`../content/projects/${slug}/demo.mp4`];
+}

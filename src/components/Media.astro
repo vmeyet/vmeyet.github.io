@@ -1,0 +1,81 @@
+---
+import { getImage, Image } from 'astro:assets';
+import type { Media } from '../lib/projects';
+
+type Props = {
+  media: Media;
+};
+
+const { poster, alt, recording } = Astro.props.media;
+const still = recording ? await getImage({ src: poster, format: 'webp' }) : undefined;
+---
+
+{recording ? (
+  <figure class="media window">
+    <video
+      src={recording}
+      muted
+      loop
+      playsinline
+      controls
+      preload="none"
+      poster={still?.src}
+      width={poster.width}
+      height={poster.height}
+      aria-label={alt}
+      data-autoplay
+    />
+  </figure>
+) : (
+  <figure class="media" style={`max-width: ${poster.width}px`}>
+    <Image src={poster} alt={alt} loading="eager" />
+  </figure>
+)}
+
+<script>
+  const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const playWhileVisible = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const video = target as HTMLVideoElement;
+        if (!isIntersecting) video.pause();
+        else
+          video.play().catch(() => {
+            video.controls = true;
+          });
+      }
+    },
+    { threshold: 0.2 },
+  );
+
+  if (!prefersReducedMotion) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]')) {
+      video.controls = false;
+      playWhileVisible.observe(video);
+    }
+  }
+</script>
+
+<style>
+  .media {
+    width: 100%;
+  }
+
+  .window {
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: calc(var(--radius) + 2px);
+    background: var(--terminal);
+    box-shadow: var(--shadow-lifted);
+  }
+
+  video {
+    width: 100%;
+  }
+
+  .media :global(img) {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lifted);
+  }
+</style>
