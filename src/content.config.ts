@@ -35,6 +35,14 @@ const projects = defineCollection({
         ]),
       })
       .optional(),
+    plugin: z
+      .object({
+        summary: z.string(),
+        install: z.array(z.string()),
+        mediaAlt: z.string().optional(),
+        features: z.array(feature),
+      })
+      .optional(),
     order: z.number().int(),
   }),
 });

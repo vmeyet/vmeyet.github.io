@@ -1,0 +1,7 @@
+gantt
+  dateFormat YYYY-MM-DD
+  section Build
+  Parse   :done, parse, 2026-03-02, 4d
+  Draw    :active, draw, after parse, 5d
+  section Ship
+  Release :crit, after draw, 3d

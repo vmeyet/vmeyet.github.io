@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Project } from '../lib/projects';
+import FeatureList from './FeatureList.astro';
+import InstallCommand from './InstallCommand.astro';
+import Media from './Media.astro';
+
+type Props = {
+  plugin: NonNullable<CollectionEntry<'projects'>['data']['plugin']>;
+  media: Project['pluginMedia'];
+};
+
+const { plugin, media } = Astro.props;
+const { summary, install, features } = plugin;
+---
+
+<section class="section">
+  <h2>Claude Code plugin</h2>
+  <div class:list={['plugin', { illustrated: media }]}>
+    <div class="about">
+      <p class="summary">{summary}</p>
+      <figure>
+        <figcaption>At the prompt of a Claude Code session</figcaption>
+        {install.map((command) => (
+          <InstallCommand command={command} prompt=">" />
+        ))}
+      </figure>
+      <FeatureList features={features} />
+    </div>
+    {media && <Media media={media} isAboveFold={false} />}
+  </div>
+</section>
+
+<style>
+  .plugin {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .illustrated {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .about {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .summary {
+    max-width: 52ch;
+    font-size: var(--text-l);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  figure {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  figcaption {
+    color: var(--text-faint);
+    font-size: var(--text-s);
+  }
+
+  @media (max-width: 52rem) {
+    .illustrated {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

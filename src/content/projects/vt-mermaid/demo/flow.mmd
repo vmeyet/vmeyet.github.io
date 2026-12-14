@@ -3,3 +3,7 @@ flowchart LR
   B -->|yes| C[Deploy]
   B -->|no| D[Fix]
   D --> A
+  classDef good stroke:#5fd7a7
+  classDef bad stroke:#ff7a90,stroke-width:3px
+  class C good
+  class D bad

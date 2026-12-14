@@ -17,7 +17,16 @@ export type Project = {
   stats: RepoStats;
   icon?: ImageMetadata;
   media?: Media;
+  pluginMedia?: Media;
 };
+
+type MediaFiles = {
+  poster: string;
+  recording: string;
+};
+
+const DEMO_FILES: MediaFiles = { poster: 'poster.png', recording: 'demo.mp4' };
+const PLUGIN_FILES: MediaFiles = { poster: 'plugin.png', recording: 'plugin.mp4' };
 
 async function loadProjects(): Promise<readonly Project[]> {
   const entries = await getCollection('projects');
@@ -27,7 +36,8 @@ async function loadProjects(): Promise<readonly Project[]> {
 
 async function loadProject(entry: Entry): Promise<Project> {
   const icon = findImage(entry.id, 'icon.svg') ?? findImage(entry.id, 'icon.png');
-  const media = findMedia(entry);
+  const media = findMedia(entry.id, DEMO_FILES, entry.data.mediaAlt);
+  const pluginMedia = findMedia(entry.id, PLUGIN_FILES, entry.data.plugin?.mediaAlt);
   const stats = await fetchRepoStats(entry.data.repo, GITHUB_TOKEN);
   const language = entry.data.language ?? stats.language;
   return {
@@ -35,15 +45,15 @@ async function loadProject(entry: Entry): Promise<Project> {
     stats: { ...stats, ...(language && { language }) },
     ...(icon && { icon }),
     ...(media && { media }),
+    ...(pluginMedia && { pluginMedia }),
   };
 }
 
-function findMedia(entry: Entry): Media | undefined {
-  const poster = findImage(entry.id, 'poster.png');
+function findMedia(slug: string, files: MediaFiles, alt: string | undefined): Media | undefined {
+  const poster = findImage(slug, files.poster);
   if (!poster) return undefined;
-  const alt = entry.data.mediaAlt;
-  if (!alt) throw new Error(`${entry.id}: poster.png needs a mediaAlt in index.md`);
-  const recording = findRecording(entry.id);
+  if (!alt) throw new Error(`${slug}: ${files.poster} needs its mediaAlt in index.md`);
+  const recording = findRecording(slug, files.recording);
   return { poster, alt, isPortrait: poster.height > poster.width, ...(recording && { recording }) };
 }
 

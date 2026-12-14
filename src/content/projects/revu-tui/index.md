@@ -4,10 +4,10 @@ repo: vmeyet/revu-tui
 tagline: Review GitLab merge requests and GitHub pull requests in your terminal, with the keyboard only.
 problem: Review a merge request without leaving the terminal for a browser tab.
 install: brew install vmeyet/tap/revu
-mediaAlt: revu showing the diff of a branch, folding a change, then its file tree and its list of keys.
+mediaAlt: revu showing the diff of a local branch, a draft comment written on a line, then its file tree and its list of keys.
 features:
   - title: Queue
-    text: The MRs that wait on you, yours, and the rest of the repo.
+    text: The MRs that wait on you, yours, and the rest of the repo. The status row explains the marks of a row.
     keys: [j, k]
   - title: Diff
     text: Folds and syntax colours, inline or side by side.
@@ -16,8 +16,16 @@ features:
     text: Comments stay drafts, then go out as one review.
     keys: [c, P]
   - title: Merge
-    text: Merge your MR once the forge allows it, or mark it draft or ready.
+    text: Merge your MR, or set auto-merge while its pipeline runs. Mark it draft or ready.
     keys: [M, H]
+  - title: Zen
+    text: The diff alone, with nothing around it. revu 42 opens MR 42 there.
+    keys: [zz]
+  - title: Local
+    text: revu local reads a branch's diff with no forge and no token. Comments on it are drafts revu keeps.
+  - title: Agent
+    text: Opt-in. Opens the Claude Code session of an MR or a branch, or has it review first, its findings written as your drafts.
+    keys: [a, K]
   - title: Search
     text: Find an MR or a command from anywhere.
     keys: [⌘K]
@@ -47,9 +55,9 @@ steps:
       text: Each comment is a draft that only you see.
       keys: [c]
     - title: Publish
-      text: Every draft goes out as one review.
+      text: Every draft goes out as one review. On revu local, they go to the branch's agent session.
       keys: [P]
 order: 1
 ---
 
-revu runs on macOS only for now, and needs Rust 1.92 or newer to build from source.
+revu runs on macOS and Linux, and needs Rust 1.92 or newer to build from source.

@@ -25,6 +25,8 @@ flowchart LR
   B -->|yes| C[Deploy]
   B -->|no| D[Fix]
   D --> A
+  classDef failed stroke-width:3px
+  class D failed
 ```
 
 ## Rollback

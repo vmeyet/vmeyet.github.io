@@ -7,7 +7,7 @@ install: cargo add vt-canvas
 mediaAlt: The demo and shapes examples of vt-canvas, a small flowchart then every node shape drawn with box characters.
 features:
   - title: Text
-    text: Cut at a width with an ellipsis, wide characters on two cells, bold and italic.
+    text: Cut at a width with an ellipsis, wide characters on two cells, bold, italic, strikethrough and underline.
   - title: Lines
     text: 'Lines, paths and frames in four kinds: light, heavy, double, dashed.'
   - title: Junctions
@@ -20,6 +20,8 @@ features:
     text: Drawings finer than a cell, on braille, octant, sextant, quadrant or half-block grids.
   - title: Glyph sets
     text: Four sets, each glyph falling back to the closest one the set holds.
+  - title: Links
+    text: A URL over an area of cells, read back for you to write as a terminal hyperlink.
   - title: Pure
     text: No I/O, never prints, never writes ANSI escapes.
 example:

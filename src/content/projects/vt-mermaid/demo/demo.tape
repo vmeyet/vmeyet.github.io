@@ -1,4 +1,4 @@
-# Records vt-mermaid drawing three diagrams: run `vhs src/content/projects/vt-mermaid/demo/demo.tape` from the repository's root.
+# Records vt-mermaid drawing a styled flowchart, a git graph and a gantt chart: run `vhs src/content/projects/vt-mermaid/demo/demo.tape` from the repository's root.
 #
 # The library has no command, so draw.rs colours each role. Build it first:
 #   git clone https://github.com/vmeyet/vt-mermaid && cp src/content/projects/vt-mermaid/demo/draw.rs vt-mermaid/examples/

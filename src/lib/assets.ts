@@ -3,7 +3,7 @@ const images = import.meta.glob<ImageMetadata>('../content/projects/*/*.{png,svg
   import: 'default',
 });
 
-const recordings = import.meta.glob<string>('../content/projects/*/demo.mp4', {
+const recordings = import.meta.glob<string>('../content/projects/*/{demo,plugin}.mp4', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -19,6 +19,6 @@ export function requireImage(slug: string, file: string): ImageMetadata {
   return image;
 }
 
-export function findRecording(slug: string): string | undefined {
-  return recordings[`../content/projects/${slug}/demo.mp4`];
+export function findRecording(slug: string, file: string): string | undefined {
+  return recordings[`../content/projects/${slug}/${file}`];
 }
