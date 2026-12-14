@@ -4,9 +4,11 @@ import type { Media } from '../lib/projects';
 
 type Props = {
   media: Media;
+  isAboveFold: boolean;
 };
 
-const { poster, alt, recording } = Astro.props.media;
+const { media, isAboveFold } = Astro.props;
+const { poster, alt, recording } = media;
 const still = recording ? await getImage({ src: poster, format: 'webp' }) : undefined;
 ---
 
@@ -19,7 +21,8 @@ const still = recording ? await getImage({ src: poster, format: 'webp' }) : unde
       playsinline
       controls
       preload="none"
-      poster={still?.src}
+      poster={isAboveFold ? still?.src : undefined}
+      data-poster={isAboveFold ? undefined : still?.src}
       width={poster.width}
       height={poster.height}
       aria-label={alt}
@@ -28,7 +31,7 @@ const still = recording ? await getImage({ src: poster, format: 'webp' }) : unde
   </figure>
 ) : (
   <figure class="media" style={`max-width: ${poster.width}px`}>
-    <Image src={poster} alt={alt} loading="eager" />
+    <Image src={poster} alt={alt} loading={isAboveFold ? 'eager' : 'lazy'} />
   </figure>
 )}
 
@@ -48,6 +51,22 @@ const still = recording ? await getImage({ src: poster, format: 'webp' }) : unde
     },
     { threshold: 0.2 },
   );
+
+  const showPosterNearView = new IntersectionObserver(
+    (entries, observer) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        const video = target as HTMLVideoElement;
+        video.poster = video.dataset.poster ?? '';
+        observer.unobserve(video);
+      }
+    },
+    { rootMargin: '50%' },
+  );
+
+  for (const video of document.querySelectorAll<HTMLVideoElement>('video[data-poster]')) {
+    showPosterNearView.observe(video);
+  }
 
   if (!prefersReducedMotion) {
     for (const video of document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]')) {

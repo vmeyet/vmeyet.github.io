@@ -63,6 +63,7 @@ async function fetchReleases(getJson: GetJson, repo: string): Promise<readonly R
   const releases = await getJson(`/repos/${repo}/releases?per_page=10`, z.array(releaseSchema));
   const recent = (releases ?? [])
     .filter((release) => !release.draft)
+    .toSorted((a, b) => b.published_at.getTime() - a.published_at.getTime())
     .slice(0, RECENT_RELEASES)
     .map(toRelease);
   if (recent.length > 0) return recent;

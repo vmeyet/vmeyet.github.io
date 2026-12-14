@@ -2,6 +2,7 @@
 import Changelog from '../components/Changelog.astro';
 import Example from '../components/Example.astro';
 import Features from '../components/Features.astro';
+import Plugin from '../components/Plugin.astro';
 import ProjectHero from '../components/ProjectHero.astro';
 import RepoFacts from '../components/RepoFacts.astro';
 import Steps from '../components/Steps.astro';
@@ -13,8 +14,8 @@ type Props = {
 };
 
 const { project } = Astro.props;
-const { entry, stats } = project;
-const { name, tagline, features, steps, example } = entry.data;
+const { entry, stats, pluginMedia } = project;
+const { name, tagline, features, steps, example, plugin } = entry.data;
 const hasNotes = Boolean(entry.body?.trim());
 ---
 
@@ -27,6 +28,7 @@ const hasNotes = Boolean(entry.body?.trim());
     <Features features={features} />
     {example && <Example slug={entry.id} example={example} />}
     {steps && <Steps steps={steps} />}
+    {plugin && <Plugin plugin={plugin} media={pluginMedia} />}
     {hasNotes && (
       <article class="notes">
         <slot />

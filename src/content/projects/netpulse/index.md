@@ -6,13 +6,15 @@ problem: Know in one click if it is your connection or the service that is down.
 mediaAlt: 'The NetPulse dropdown: live download speed with peak and data used, and a list of services with green status dots.'
 features:
   - title: Speed
-    text: 'Live download speed: current Mbps, peak speed and data used.'
+    text: Open the dropdown and the test starts. Current Mbps, peak speed and data used, and the last reading stays in the menu bar.
   - title: Services
     text: A status dot for each. Comes with GitLab, Sentry, Claude, Slack and Google Cloud.
   - title: Status pages
     text: Add any by its URL. Detects Atlassian Statuspage, status.io, Instatus, Slack and Google Cloud.
   - title: Open
-    text: Click a service to open its status page.
+    text: Click a service to open its status page. Right-click to open the product site or remove it.
+  - title: Limits
+    text: A test stops after 15 seconds or 400 MB. When Cloudflare rate-limits you, NetPulse keeps the last reading and says when to retry.
   - title: Private
     text: No tracking, no analytics.
 steps:

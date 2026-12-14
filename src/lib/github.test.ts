@@ -65,6 +65,24 @@ describe('fetchRepoStats', () => {
     assert.equal(stats.releases[0]?.summary, 'Notes for v0.4.0');
   });
 
+  it('orders releases by publish date, newest first', async () => {
+    serve({
+      '/repos/vmeyet/netpulse': repoResponse,
+      '/repos/vmeyet/netpulse/releases?per_page=10': [
+        { ...release('v0.1.1'), published_at: '2026-12-10T16:05:25Z' },
+        { ...release('v0.1.2'), published_at: '2026-12-11T13:35:29Z' },
+        { ...release('v0.1.0'), published_at: '2026-11-23T16:58:43Z' },
+      ],
+    });
+
+    const stats = await fetchRepoStats('vmeyet/netpulse');
+
+    assert.deepEqual(
+      stats.releases.map((item) => item.tag),
+      ['v0.1.2', 'v0.1.1', 'v0.1.0'],
+    );
+  });
+
   it('falls back to the latest tag dated by its commit when there is no release', async () => {
     serve({
       '/repos/vmeyet/vtui': repoResponse,

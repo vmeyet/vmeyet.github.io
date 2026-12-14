@@ -4,7 +4,7 @@
 here="$(cd "$(dirname "$0")" && pwd)"
 SOURCE_COLOUR='38;2;138;130;150'
 
-for diagram in flow sequence state; do
+for diagram in flow git gantt; do
   clear
   printf '\n'
   while IFS= read -r line; do

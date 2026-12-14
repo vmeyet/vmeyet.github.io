@@ -43,13 +43,14 @@ Free Markdown, shown under the features.
 Only `name`, `repo`, `tagline`, `problem`, `features` and `order` are required.
 `order` sets the place on the home page.
 
-| Optional key | Shows                                                                                                                              |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `install`    | The install command, with a copy button                                                                                            |
-| `language`   | The language, when the one GitHub reports is wrong                                                                                 |
-| `steps`      | A numbered list under `items`, each step with a `title` and a `text`, `code` or `keys`. `title` names the section, Flow by default |
-| `example`    | A `source` (`label`, `lang`, `code`) next to its `result`: a `label` with a `text`, or with an `image` file name and its `alt`     |
-| `mediaAlt`   | What the recording or screenshot shows. Required once there is a poster.png                                                        |
+| Optional key | Shows                                                                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `install`    | The install command, with a copy button                                                                                                 |
+| `language`   | The language, when the one GitHub reports is wrong                                                                                      |
+| `steps`      | A numbered list under `items`, each step with a `title` and a `text`, `code` or `keys`. `title` names the section, Flow by default      |
+| `example`    | A `source` (`label`, `lang`, `code`) next to its `result`: a `label` with a `text`, or with an `image` file name and its `alt`          |
+| `mediaAlt`   | What the recording or screenshot shows. Required once there is a poster.png                                                             |
+| `plugin`     | The Claude Code plugin of the project: a `summary`, the `install` commands, its `features`, and a `mediaAlt` once there is a plugin.png |
 
 Everything else is a file dropped in the folder, each one optional.
 
@@ -57,6 +58,8 @@ Everything else is a file dropped in the folder, each one optional.
 | ---------------------- | ------------------------------------------------------------------------------- |
 | `poster.png`           | The screenshot on the page, and the thumbnail on the home page                  |
 | `demo.mp4`             | A recording played over the poster, which stays as its first frame              |
+| `plugin.png`           | The screenshot of the `plugin` section                                          |
+| `plugin.mp4`           | A recording played over plugin.png                                              |
 | `icon.svg`, `icon.png` | The icon. Without one, the home page shows the project's initials in its colour |
 | `theme.css`            | The look of the project: colour, display font, corners, texture                 |
 | `demo/`                | The VHS tape that records the demo, and the made-up data it runs on             |
@@ -66,16 +69,19 @@ Everything else is a file dropped in the folder, each one optional.
 `theme.css` sets variables on `[data-project='<slug>']`, which is the page and the tile on the home page.
 For more than a variable, style `.project-name`, the name of the project in both places.
 The other colours, in light and dark, derive from `--accent`.
+A theme can still set one itself, as revu does for its dark surfaces.
 
-| Variable                                              | Sets                                                                 |
-| ----------------------------------------------------- | -------------------------------------------------------------------- |
-| `--accent`                                            | The colour of the project                                            |
-| `--tint`                                              | How much of that colour the surfaces take                            |
-| `--display`, `--display-weight`, `--display-tracking` | The font of the name: `--sans`, `--mono`, `--serif`                  |
-| `--problem-font`                                      | The font of the problem line                                         |
-| `--radius`                                            | The roundness of corners                                             |
-| `--terminal`, `--terminal-text`                       | The background of the recording's window, and the text of a `result` |
-| `--texture`, `--texture-size`                         | A background image behind the top of the page                        |
+| Variable                                              | Sets                                                                  |
+| ----------------------------------------------------- | --------------------------------------------------------------------- |
+| `--accent`                                            | The colour of the project                                             |
+| `--tint`                                              | How much of that colour the surfaces take                             |
+| `--display`, `--display-weight`, `--display-tracking` | The font of the name: `--sans`, `--mono`, `--serif`                   |
+| `--problem-font`                                      | The font of the problem line                                          |
+| `--radius`                                            | The roundness of corners                                              |
+| `--terminal`, `--terminal-text`                       | The background of the recording's window, and the text of a `result`  |
+| `--prompt`                                            | The colour of the `$` before the install command                      |
+| `--glow`                                              | A soft light around the recording and a hovered tile, none by default |
+| `--texture`, `--texture-size`                         | A background image behind the top of the page                         |
 
 ## Record a demo
 

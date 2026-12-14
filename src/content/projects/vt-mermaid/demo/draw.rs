@@ -3,7 +3,7 @@
 use std::error::Error;
 use std::{env, fs};
 
-use vt_mermaid::{GlyphSet, Role};
+use vt_mermaid::{GlyphSet, Paint, Role};
 
 fn main() -> Result<(), Box<dyn Error>> {
     let path = env::args().nth(1).ok_or("usage: draw <file> [width]")?;
@@ -22,12 +22,17 @@ fn main() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
-fn colour(role: Role) -> &'static str {
+fn colour(paint: Paint) -> String {
+    let (red, green, blue) = paint.colour.map_or_else(|| role_colour(paint.role), |rgb| (rgb.red, rgb.green, rgb.blue));
+    format!("38;2;{red};{green};{blue}")
+}
+
+fn role_colour(role: Role) -> (u8, u8, u8) {
     match role {
-        Role::Node => "38;2;240;118;160",
-        Role::Edge => "38;2;138;130;150",
-        Role::Label => "38;2;236;230;238",
-        Role::Group => "38;2;180;150;230",
-        _ => "39",
+        Role::Node | Role::Active => (240, 118, 160),
+        Role::Edge | Role::Done => (138, 130, 150),
+        Role::Group => (180, 150, 230),
+        Role::Critical => (227, 184, 116),
+        _ => (236, 230, 238),
     }
 }

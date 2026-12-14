@@ -42,6 +42,8 @@
   --terminal-text: #dcdce2;
   --texture: none;
   --texture-size: auto;
+  --prompt: var(--accent-text);
+  --glow: transparent;
 }
 
 :where(:root, [data-project]) {
@@ -87,7 +89,8 @@
   --shadow-ink: light-dark(oklch(0.2 0.02 260 / 0.06), transparent);
   --shadow-ink-deep: light-dark(oklch(0.2 0.02 260 / 0.16), transparent);
   --shadow: 0 1px 2px var(--shadow-ink);
-  --shadow-lifted: 0 1px 2px var(--shadow-ink), 0 14px 36px -14px var(--shadow-ink-deep);
+  --shadow-lifted:
+    0 1px 2px var(--shadow-ink), 0 14px 36px -14px var(--shadow-ink-deep), 0 0 42px -14px var(--glow);
 }
 
 *,
