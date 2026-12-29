@@ -18,6 +18,15 @@ features:
   - title: Jump
     text: Fuzzy jump to a channel, a person or a followed thread.
     keys: [ctrl-k]
+  - title: Command line
+    text: Join, message, react, snooze or change theme, with tab completion.
+    keys: [':']
+  - title: Editor
+    text: Write a long message in $EDITOR.
+    keys: [ctrl-e]
+  - title: Triage
+    text: 'Opt-in: ranks your inbox and finds the follow-ups you promised. It sends message text to TypeSafe.'
+    keys: [p]
   - title: Scripts
     text: Every command takes --json, for scripts and agents.
   - title: Markdown
