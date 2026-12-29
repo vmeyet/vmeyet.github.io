@@ -1,9 +1,13 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 import { GITHUB_TOKEN } from 'astro:env/server';
-import { findImage, findRecording } from './assets';
+import { findImage, findRecording, requireImage, requireRecording } from './assets';
 import { fetchRepoStats, type RepoStats } from './github';
 
 type Entry = CollectionEntry<'projects'>;
+
+export type Feature = Entry['data']['features'][number];
+
+export type Clip = NonNullable<Feature['clip']>;
 
 export type Media = {
   poster: ImageMetadata;
@@ -54,7 +58,17 @@ function findMedia(slug: string, files: MediaFiles, alt: string | undefined): Me
   if (!poster) return undefined;
   if (!alt) throw new Error(`${slug}: ${files.poster} needs its mediaAlt in index.md`);
   const recording = findRecording(slug, files.recording);
-  return { poster, alt, isPortrait: poster.height > poster.width, ...(recording && { recording }) };
+  return { poster, alt, isPortrait: isPortrait(poster), ...(recording && { recording }) };
+}
+
+export function requireClip(slug: string, { file, alt }: Clip): Media {
+  const poster = requireImage(slug, `${file}.png`);
+  const recording = requireRecording(slug, `${file}.mp4`);
+  return { poster, alt, isPortrait: isPortrait(poster), recording };
+}
+
+function isPortrait(image: ImageMetadata): boolean {
+  return image.height > image.width;
 }
 
 export const projects = await loadProjects();

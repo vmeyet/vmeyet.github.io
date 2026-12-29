@@ -2,61 +2,71 @@
 name: revu
 repo: vmeyet/revu-tui
 tagline: Review GitLab merge requests and GitHub pull requests in your terminal, with the keyboard only.
-problem: Review a merge request without leaving the terminal for a browser tab.
+problem: Review a merge request without opening a browser tab.
 install: brew install vmeyet/tap/revu
-mediaAlt: revu showing the diff of a local branch, a draft comment written on a line, then its file tree and its list of keys.
+mediaAlt: revu opens the review queue, goes through a merge request to a line no test ran, drafts a comment, publishes the review, then shows its track as a graph and all tracks.
 features:
-  - title: Queue
-    text: The MRs that wait on you, yours, and the rest of the repo. The status row explains the marks of a row.
-    keys: [j, k]
-  - title: Diff
-    text: Folds and syntax colours, inline or side by side.
-    keys: [D]
+  - title: Tracks
+    text: A plan or a stack of MRs as a graph, with who moves next on each step.
+    keys: ['-']
+    clip:
+      file: tracks
+      alt: All tracks with a coloured block per step, then one track opened as a graph that says who moves each step next.
+  - title: Coverage
+    text: A red bar marks each line no test ran, from GitLab's coverage report.
+    keys: [']u']
+    clip:
+      file: coverage
+      alt: A diff with red bars beside the lines no test ran, the cursor jumping from one to the next across files.
+  - title: Whole file
+    text: The file under the cursor in full, its changes in place.
+    keys: [':context all']
+    clip:
+      file: context
+      alt: 'Typing :context all in a diff shows the hidden lines of the file, with its changes in place.'
   - title: Drafts
-    text: Comments stay drafts, then go out as one review.
+    text: Only you see your comments until you publish them as one review.
     keys: [c, P]
+    clip:
+      file: drafts
+      alt: Two comments written on lines of a diff as drafts, then published together as one review.
+  - title: Queue
+    text: The MRs that wait on you come first
   - title: Merge
-    text: Merge your MR, or set auto-merge while its pipeline runs. Mark it draft or ready.
-    keys: [M, H]
+    text: Yours, once the forge allows it
+    keys: [M]
   - title: Zen
-    text: The diff alone, with nothing around it. revu 42 opens MR 42 there.
+    text: The diff alone
     keys: [zz]
-  - title: Local
-    text: revu local reads a branch's diff with no forge and no token. Comments on it are drafts revu keeps.
+  - title: Side by side
+    text: Old and new in two columns
+    keys: [D]
+  - title: Pipeline
+    text: Its jobs, and the review apps
+    keys: [p]
   - title: Agent
-    text: Opt-in. Opens the Claude Code session of an MR or a branch, or has it review first, its findings written as your drafts.
-    keys: [a, K]
-  - title: Search
-    text: Find an MR or a command from anywhere.
-    keys: [⌘K]
-  - title: Help
-    text: The keys for where you are, then every key.
-    keys: ['?']
-  - title: Login
-    text: Reuses the token glab or gh already holds.
-  - title: Update
-    text: revu update installs the latest version, through brew when brew installed it.
+    text: 'Opt-in: Claude Code writes the first drafts'
+    keys: [K]
+  - title: Local
+    text: revu local reads a branch, with no token
+  - title: Phone
+    text: One page at a time under 70 columns
 steps:
+  title: First run
   items:
     - title: Log in
-      text: Reuse the token glab or gh already holds.
+      text: With the token glab or gh already holds.
       code: |
         revu login --from-glab
         revu login github.com --from-gh
     - title: Open the queue
-      text: From any checkout of a GitLab or GitHub project.
+      text: From a checkout of your project.
       code: |
         cd ~/code/widgets
         revu
-    - title: Read the diff
-      text: Open an MR, move from change to change, fold what you have read.
-      keys: [enter, ']c', za]
-    - title: Comment
-      text: Each comment is a draft that only you see.
-      keys: [c]
-    - title: Publish
-      text: Every draft goes out as one review. On revu local, they go to the branch's agent session.
-      keys: [P]
+    - title: Open an MR
+      text: Then ? lists the keys for where you are.
+      keys: [enter, '?']
 order: 1
 ---
 

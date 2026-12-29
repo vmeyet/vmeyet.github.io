@@ -52,17 +52,37 @@ Only `name`, `repo`, `tagline`, `problem`, `features` and `order` are required.
 | `mediaAlt`   | What the recording or screenshot shows. Required once there is a poster.png                                                             |
 | `plugin`     | The Claude Code plugin of the project: a `summary`, the `install` commands, its `features`, and a `mediaAlt` once there is a plugin.png |
 
+A feature can be shown by a short clip: give it a `clip`, and put its recording and a still of it in the folder.
+
+```yaml
+features:
+  - title: Tracks
+    text: One short line.
+    keys: ['-']
+    clip:
+      file: tracks # tracks.mp4 and tracks.png
+      alt: What the clip shows.
+  - title: Zen
+    text: A few words
+    keys: [zz]
+```
+
+The features with a clip come first, large, and the others become a compact list named More.
+Without any clip, all the features stay in one grid.
+The build fails when `alt` or one of the two files is missing.
+
 Everything else is a file dropped in the folder, each one optional.
 
-| File                   | Does                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| `poster.png`           | The screenshot on the page, and the thumbnail on the home page                  |
-| `demo.mp4`             | A recording played over the poster, which stays as its first frame              |
-| `plugin.png`           | The screenshot of the `plugin` section                                          |
-| `plugin.mp4`           | A recording played over plugin.png                                              |
-| `icon.svg`, `icon.png` | The icon. Without one, the home page shows the project's initials in its colour |
-| `theme.css`            | The look of the project: colour, display font, corners, texture                 |
-| `demo/`                | The VHS tape that records the demo, and the made-up data it runs on             |
+| File                       | Does                                                                                 |
+| -------------------------- | ------------------------------------------------------------------------------------ |
+| `poster.png`               | The screenshot on the page, and the thumbnail on the home page                       |
+| `demo.mp4`                 | A recording played over the poster, which stays as its first frame                   |
+| `plugin.png`               | The screenshot of the `plugin` section                                               |
+| `plugin.mp4`               | A recording played over plugin.png                                                   |
+| `<clip>.mp4`, `<clip>.png` | The recording and the poster of a feature's `clip`. Required once a feature names it |
+| `icon.svg`, `icon.png`     | The icon. Without one, the home page shows the project's initials in its colour      |
+| `theme.css`                | The look of the project: colour, display font, corners, texture                      |
+| `demo/`                    | The VHS tape that records the demo, and the made-up data it runs on                  |
 
 ## Theme a project
 
@@ -89,7 +109,13 @@ Each `demo/demo.tape` is a [VHS](https://github.com/charmbracelet/vhs) tape, and
 Run it from the repository's root:
 
 ```sh
-vhs src/content/projects/revu-tui/demo/demo.tape
+vhs src/content/projects/pgbg-tui/demo/demo.tape
+```
+
+revu's videos need a forge, so they are recorded in Docker, on an arm64 machine, against a made-up GitLab, all of them or only those named:
+
+```sh
+src/content/projects/revu-tui/demo/record.sh tracks drafts
 ```
 
 A tape runs its tool under an empty home, on made-up data only: never record a real account, message or database.

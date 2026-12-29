@@ -68,9 +68,17 @@ const still = recording ? await getImage({ src: poster, format: 'webp' }) : unde
     showPosterNearView.observe(video);
   }
 
+  function showControlsInUse(video: HTMLVideoElement) {
+    video.tabIndex = 0;
+    video.controls = false;
+    for (const start of ['pointerenter', 'focus'])
+      video.addEventListener(start, () => (video.controls = true));
+    for (const end of ['pointerleave', 'blur']) video.addEventListener(end, () => (video.controls = false));
+  }
+
   if (!prefersReducedMotion) {
     for (const video of document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]')) {
-      video.controls = false;
+      showControlsInUse(video);
       playWhileVisible.observe(video);
     }
   }
