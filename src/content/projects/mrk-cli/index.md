@@ -32,6 +32,8 @@ plugin:
       text: In the fullscreen transcript, a plain click on a .md path opens the file in the pane.
     - title: Drawn by mrk
       text: Headings, code, tables and Mermaid diagrams as text, in mrk's colours.
+    - title: Your theme
+      text: Any of mrk's 11 themes, picked at install or in /config.
     - title: Private
       text: Reads the file you click and nothing else, and never reaches the network.
 example:

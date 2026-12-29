@@ -7,10 +7,13 @@ features:
   - title: Terminal
     text: The terminal itself and its background.
   - title: Theme
+    text: Nine named palettes.
   - title: Input box
+    text: With the editing keys of a shell line.
   - title: Fuzzy matching
     text: With completion.
   - title: Palette
+    text: Search, or type a command.
     keys: [ctrl-k]
   - title: Help overlay
     keys: ['?']
@@ -20,9 +23,9 @@ features:
   - title: Editor
     text: The user's own, for long text.
   - title: Usage counts
-    text: Opt-in.
+    text: Opt-in. Actions, the screens they ran on, and screen time.
   - title: Update command
-    text: The app's own.
+    text: The app's own, through brew or cargo.
 order: 8
 ---
 
