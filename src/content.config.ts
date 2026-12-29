@@ -8,6 +8,8 @@ const feature = z.object({
   keys: z.array(z.string()).optional(),
 });
 
+const clip = z.object({ file: z.string(), alt: z.string() });
+
 const step = feature.extend({ code: z.string().optional() });
 
 const projects = defineCollection({
@@ -20,7 +22,7 @@ const projects = defineCollection({
     install: z.string().optional(),
     language: z.string().optional(),
     mediaAlt: z.string().optional(),
-    features: z.array(feature),
+    features: z.array(feature.extend({ clip: clip.optional() })),
     steps: z.object({ title: z.string().default('Flow'), items: z.array(step) }).optional(),
     example: z
       .object({

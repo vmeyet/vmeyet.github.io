@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 
 type Props = {
-  features: CollectionEntry<'projects'>['data']['features'];
+  features: readonly CollectionEntry<'projects'>['data']['features'][number][];
 };
 
 const { features } = Astro.props;

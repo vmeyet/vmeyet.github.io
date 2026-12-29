@@ -25,7 +25,7 @@ const hasNotes = Boolean(entry.body?.trim());
   </a>
   <main>
     <ProjectHero project={project} />
-    <Features features={features} />
+    <Features slug={entry.id} features={features} />
     {example && <Example slug={entry.id} example={example} />}
     {steps && <Steps steps={steps} />}
     {plugin && <Plugin plugin={plugin} media={pluginMedia} />}

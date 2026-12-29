@@ -1,40 +1,49 @@
-# Records revu on a made-up repository, with no forge and no token, in the colours of its logo: run `vhs src/content/projects/revu-tui/demo/demo.tape` from the repository's root.
+# The tour of revu, on made-up data. Run `src/content/projects/revu-tui/demo/record.sh demo`.
 
-Output src/content/projects/revu-tui/demo.mp4
+Output "/tmp/demo.mp4"
 
-Require revu
+Source "/demo/look.tape"
+Set FontSize 32
+Set Width 2400
+Set Height 1440
+Set Padding 46
 
-Set Shell bash
-Set FontSize 15
-Set Width 1200
-Set Height 720
-Set Padding 24
-Set TypingSpeed 60ms
-Set Theme { "name": "revu", "background": "#191f2a", "foreground": "#dbe3ee", "cursor": "#da525d", "selection": "#2b3546", "black": "#191f2a", "red": "#da525d", "green": "#00b49b", "yellow": "#e0b667", "blue": "#6f9fe0", "magenta": "#c58be0", "cyan": "#00b49b", "white": "#c3cedc", "brightBlack": "#5f6c80", "brightRed": "#f0717b", "brightGreen": "#3fd6bf", "brightYellow": "#ecc98a", "brightBlue": "#93b8ec", "brightMagenta": "#d6a8ea", "brightCyan": "#3fd6bf", "brightWhite": "#f1f5fa" }
-
-Hide
-Type "source src/content/projects/revu-tui/demo/setup.sh && clear"
+Sleep 600ms
+Type@120ms "revu"
+Sleep 300ms
 Enter
-Show
-
-Type "revu local"
-Sleep 400ms
-Enter
-Sleep 1500ms
-Type@400ms "]c]c]c"
-Type@150ms "jjjjjj"
-Sleep 500ms
-Type "c"
-Sleep 500ms
-Type@40ms "Say the limit in the error message."
-Sleep 500ms
-Enter
-Sleep 1500ms
-Screenshot src/content/projects/revu-tui/poster.png
-Sleep 1s
-Type "t"
-Sleep 1500ms
-Type "?"
 Sleep 2s
-Escape
+Enter
+Sleep 2s
+Type@180ms "jjjjjjjj"
+Sleep 600ms
+Type "]u"
+Sleep 1s
+Type "]u"
+Sleep 1s
+Type "]u"
+Sleep 1200ms
+Type "c"
+Sleep 400ms
+Type@35ms "No test refuses a second refund. Can you add one?"
+Sleep 600ms
+Enter
+Sleep 1500ms
+Enter
+Sleep 1500ms
+Screenshot "/media/poster.png"
 Sleep 500ms
+Type "P"
+Sleep 1500ms
+Enter
+Sleep 2s
+Type "-"
+Sleep 2s
+Type "j"
+Sleep 1800ms
+Type "-"
+Sleep 2500ms
+Ctrl+C
+Sleep 100ms
+Ctrl+C
+Sleep 400ms

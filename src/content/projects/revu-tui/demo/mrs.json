@@ -1,0 +1,102 @@
+[
+  {
+    "iid": 48,
+    "title": "feat(refund): refund some items of an order",
+    "author": "omar",
+    "branch": "feat/refund-items",
+    "description": "A shop picks the items to refund, and gets their price back.\n\nPlan: docs/plans/partial-refunds.md#B",
+    "hours": 2,
+    "reviewers": { "nina": "UNREVIEWED", "lea": "REVIEWED" },
+    "threads": [
+      {
+        "author": "lea",
+        "path": "billing/api.py",
+        "line": 13,
+        "hours": 1,
+        "body": "An empty list refunds it all. Wanted?"
+      }
+    ],
+    "missed": { "billing/refund.py": [39, 42, 70], "billing/api.py": [18, 20] }
+  },
+  {
+    "iid": 39,
+    "title": "feat(invoice): show both currencies on the invoice",
+    "author": "sam",
+    "branch": "feat/invoice-currencies",
+    "description": "Plan: docs/plans/two-currencies.md#D",
+    "hours": 5,
+    "size": [96, 22, 4],
+    "reviewers": { "nina": "UNREVIEWED" }
+  },
+  {
+    "iid": 51,
+    "title": "feat(refund): ask a manager above the shop's limit",
+    "author": "nina",
+    "branch": "feat/refund-limit",
+    "description": "Plan: docs/plans/partial-refunds.md#C",
+    "hours": 3,
+    "size": [74, 9, 3],
+    "reviewers": { "omar": "APPROVED" },
+    "merge": "MERGEABLE"
+  },
+  {
+    "iid": 44,
+    "title": "feat(charge): try a refused card again after a day",
+    "author": "nina",
+    "branch": "feat/retry-charge",
+    "hours": 20,
+    "size": [131, 18, 5],
+    "reviewers": { "sam": "UNREVIEWED" },
+    "merge": "NOT_APPROVED"
+  },
+  {
+    "iid": 45,
+    "title": "feat(charge): tell the customer after two tries",
+    "author": "nina",
+    "branch": "feat/retry-mail",
+    "target": "feat/retry-charge",
+    "hours": 19,
+    "size": [58, 4, 3],
+    "reviewers": { "lea": "UNREVIEWED" },
+    "pipeline": "FAILED",
+    "merge": "CI_MUST_PASS"
+  },
+  {
+    "iid": 36,
+    "title": "perf(checkout): load the cart in one query",
+    "author": "omar",
+    "branch": "perf/cart-query",
+    "hours": 26,
+    "size": [42, 67, 3],
+    "reviewers": { "lea": "APPROVED" }
+  },
+  {
+    "iid": 37,
+    "title": "perf(checkout): keep shipping prices for an hour",
+    "author": "omar",
+    "branch": "perf/shipping-cache",
+    "target": "perf/cart-query",
+    "hours": 25,
+    "size": [53, 11, 4],
+    "reviewers": { "sam": "UNREVIEWED" }
+  },
+  {
+    "iid": 31,
+    "title": "feat(stock): warn a shop before it runs out",
+    "author": "lea",
+    "branch": "feat/stock-warning",
+    "hours": 30,
+    "size": [118, 6, 6],
+    "reviewers": { "nina": "UNREVIEWED", "omar": "REVIEWED" }
+  },
+  {
+    "iid": 32,
+    "title": "feat(stock): order again in one click",
+    "author": "lea",
+    "branch": "feat/stock-reorder",
+    "target": "feat/stock-warning",
+    "hours": 29,
+    "size": [87, 14, 5],
+    "reviewers": { "omar": "UNREVIEWED" }
+  }
+]

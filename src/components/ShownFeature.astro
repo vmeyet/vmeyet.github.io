@@ -1,0 +1,64 @@
+---
+import { type Clip, type Feature, requireClip } from '../lib/projects';
+import Media from './Media.astro';
+
+type Props = {
+  slug: string;
+  feature: Feature;
+  clip: Clip;
+};
+
+const { slug, feature, clip } = Astro.props;
+const { title, text, keys } = feature;
+---
+
+<li>
+  <div>
+    <h3>{title}</h3>
+    {text && <p>{text}</p>}
+    {keys && (
+      <p class="keys">
+        {keys.map((key) => (
+          <kbd>{key}</kbd>
+        ))}
+      </p>
+    )}
+  </div>
+  <Media media={requireClip(slug, clip)} isAboveFold={false} />
+</li>
+
+<style>
+  li {
+    --shadow-lifted: var(--shadow);
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: var(--space-4) var(--space-6);
+    align-items: start;
+  }
+
+  h3 {
+    font-size: var(--text-l);
+    font-weight: 550;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    margin-top: var(--space-2);
+    color: var(--text-soft);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  @media (max-width: 52rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
