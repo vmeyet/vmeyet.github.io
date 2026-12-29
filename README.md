@@ -112,7 +112,7 @@ Run it from the repository's root:
 vhs src/content/projects/pgbg-tui/demo/demo.tape
 ```
 
-revu's videos need a forge, so they are recorded in Docker against a made-up GitLab, all of them or only those named:
+revu's videos need a forge, so they are recorded in Docker, on an arm64 machine, against a made-up GitLab, all of them or only those named:
 
 ```sh
 src/content/projects/revu-tui/demo/record.sh tracks drafts

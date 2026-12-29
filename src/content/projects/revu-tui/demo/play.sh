@@ -65,11 +65,22 @@ read_the_news() {
   TERM=xterm-256color timeout 3 script --quiet --command "stty rows 40 cols 130; revu" /dev/null > /dev/null || true
 }
 
+wait_for_our_gitlab() {
+  local try
+  for try in {1..50}; do
+    if curl --silent --output /dev/null "https://$GITLAB_HOST/" --cacert "$certificate"; then return; fi
+    sleep 0.2
+  done
+  echo "the made-up GitLab does not answer:" >&2
+  cat /tmp/gitlab.log >&2
+  exit 1
+}
+
 record() {
   rm -rf "$HOME/.cache/revu"
   python3 /demo/gitlab.py /demo/mrs.json "$certificate" "$key" 2> /tmp/gitlab.log &
   local gitlab=$!
-  sleep 1
+  wait_for_our_gitlab
   read_the_news
   vhs "/demo/$1.tape"
   kill "$gitlab"

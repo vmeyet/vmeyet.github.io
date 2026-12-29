@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Records every video of the page, or only those named: `record.sh tracks drafts`. Needs Docker and nothing else.
+# Records every video of the page, or only those named: `record.sh tracks drafts`. Needs Docker on an arm64 machine.
 # The container has no network, so it can reach no real forge.
 set -euo pipefail
 

@@ -13,7 +13,7 @@ features:
       file: tracks
       alt: All tracks with a coloured block per step, then one track opened as a graph that says who moves each step next.
   - title: Coverage
-    text: A red bar marks each line no test ran. GitLab only.
+    text: A red bar marks each line no test ran, from GitLab's coverage report.
     keys: [']u']
     clip:
       file: coverage
