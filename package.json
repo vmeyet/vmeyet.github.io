@@ -15,17 +15,17 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
-    "astro": "^7.4.14"
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "astro": "^7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/node": "^24.19.4",
-    "prettier": "^3.10.2",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }
